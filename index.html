@@ -864,38 +864,36 @@
   <!-- MONTHS -->
   <div id="months-container"></div>
 
-   <!-- EVENTS -->
-<div class="events-section">
-  <div class="section-title">Найближчі події</div>
-  <div class="event-card">
-    <div class="event-status-bar status-busy"></div>
-    <div class="event-info">
-      <div class="event-dates">17-20 грудня · 4 дні </div>
-      <div class="event-title"> Креативна Резиденція МС6</div>
-      <div class="event-meta">
-        <span class="event-tag">с. Славсько, Львівська обл. </span>
-        <span class="event-tag">20 людей</span>
-        <span class="event-status-label label-busy">Заброньовано</span>
-      </div>
-    </div>
-  </div>
-
+  <!-- EVENTS -->
   <div class="events-section">
-  <div class="section-title">Найближчі події</div>
-  <div class="event-card">
-    <div class="event-status-bar status-busy"></div>
-    <div class="event-info">
-      <div class="event-dates">10-13 грудня · 4 дні </div>
-      <div class="event-title"> Камерний ретрит в Карпатах </div>
-      <div class="event-meta">
-        <span class="event-tag">с. Верховина </span>
-        <span class="event-tag">12 людей</span>
-        <span class="event-status-label label-busy">Заброньовано</span>
+    <div class="section-title">Найближчі події</div>
+
+    <div class="event-card">
+      <div class="event-status-bar status-busy"></div>
+      <div class="event-info">
+        <div class="event-dates">10-13 грудня · 4 дні</div>
+        <div class="event-title">Камерний ретрит в Карпатах</div>
+        <div class="event-meta">
+          <span class="event-tag">с. Верховина</span>
+          <span class="event-tag">12 людей</span>
+          <span class="event-status-label label-busy">Заброньовано</span>
+        </div>
       </div>
     </div>
-  </div>
-  
-</div>
+
+    <div class="event-card">
+      <div class="event-status-bar status-busy"></div>
+      <div class="event-info">
+        <div class="event-dates">17-20 грудня · 4 дні</div>
+        <div class="event-title">Креативна Резиденція МС6</div>
+        <div class="event-meta">
+          <span class="event-tag">с. Славсько, Львівська обл.</span>
+          <span class="event-tag">20 людей</span>
+          <span class="event-status-label label-busy">Заброньовано</span>
+        </div>
+      </div>
+    </div>
+
     <div class="event-card">
       <div class="event-status-bar status-free"></div>
       <div class="event-info">
@@ -1072,7 +1070,15 @@
   
 
   };
-  let markedDates = JSON.parse(localStorage.getItem('nakuhni_dates') || 'null') || {...defaultDates};
+  function normalizeDates(obj) {
+    const out = {};
+    for (const k of Object.keys(obj)) {
+      const [y, m, d] = k.split('-').map(Number);
+      out[`${y}-${m}-${d}`] = obj[k];
+    }
+    return out;
+  }
+  let markedDates = normalizeDates(JSON.parse(localStorage.getItem('nakuhni_dates') || 'null') || defaultDates);
 
   function saveDates() {
     localStorage.setItem('nakuhni_dates', JSON.stringify(markedDates));
